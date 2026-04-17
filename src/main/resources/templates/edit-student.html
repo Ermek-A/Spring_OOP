@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Student</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4CAF50, #2ecc71);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .back {
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>✏️ Edit Student</h1>
+
+    <!-- ВАЖНО: передаем id -->
+    <form th:action="@{/students/update/{id}(id=${student.id})}"
+          th:object="${student}"
+          method="post">
+
+        <input type="text" th:field="*{name}" placeholder="Name" required>
+        <input type="number" th:field="*{age}" placeholder="Age" required>
+        <input type="text" th:field="*{gpa}" placeholder="GPA" required>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <a th:href="@{/students}" class="back">← Back</a>
+</div>
+
+</body>
+</html>
